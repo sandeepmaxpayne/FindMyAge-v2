@@ -1,0 +1,44 @@
+workflows:
+  android-release:
+    name: Find My Age Android Release (API 36)
+    max_build_duration: 45
+    instance_type: linux_x2
+    environment:
+      java: 17
+      groups:
+        # Optional: configure in Codemagic UI for signed Play Store uploads
+        # Expected vars: CM_KEYSTORE (base64), CM_KEYSTORE_PASSWORD, CM_KEY_ALIAS, CM_KEY_PASSWORD
+        - android_signing
+      vars:
+        PACKAGE_NAME: "com.sandeepmaxpayne.sandeep.findmyage"
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: main
+          include: true
+          source: true
+    scripts:
+      - name: Set up local.properties
+        script: |
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > "$CM_BUILD_DIR/local.properties"
+      - name: Decode Android keystore (if configured)
+        script: |
+          if [ -n "${CM_KEYSTORE:-}" ]; then
+            echo "$CM_KEYSTORE" | base64 --decode > "$CM_BUILD_DIR/upload-keystore.jks"
+            echo "CM_KEYSTORE_PATH=$CM_BUILD_DIR/upload-keystore.jks" >> "$CM_ENV"
+          else
+            echo "CM_KEYSTORE not set — building unsigned release artifacts."
+          fi
+      - name: Run unit tests
+        script: |
+          chmod +x gradlew || gradle wrapper --gradle-version 8.11.1
+          ./gradlew testDebugUnitTest --stacktrace
+      - name: Build release APK & AAB
+        script: |
+          ./gradlew assembleRelease bundleRelease --stacktrace
+    artifacts:
+      - app/build/outputs/**/*.aab
+      - app/build/outputs/**/*.apk
+      - app/build/outputs/**/mapping.txt
+      - app/build/reports/tests/**/*

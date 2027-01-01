@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Orbital ring -->
+    <path
+        android:pathData="M28,54 A26,26 0 1,0 80,54 A26,26 0 1,0 28,54 Z"
+        android:strokeColor="#5EEAD4"
+        android:strokeWidth="2.2"
+        android:strokeAlpha="0.7"
+        android:fillColor="#00000000" />
+    <!-- Top and bottom hourglass caps -->
+    <path
+        android:fillColor="#FBBF24"
+        android:pathData="M39,34 L69,34 C70.5,34 71,35.5 70,36.8 L67,38 L41,38 L38,36.8 C37,35.5 37.5,34 39,34 Z" />
+    <path
+        android:fillColor="#FBBF24"
+        android:pathData="M41,70 L67,70 L70,71.2 C71,72.5 70.5,74 69,74 L39,74 C37.5,74 37,72.5 38,71.2 Z" />
+    <!-- Hourglass glass body -->
+    <path
+        android:fillColor="#E0E7FF"
+        android:fillAlpha="0.18"
+        android:strokeColor="#E0E7FF"
+        android:strokeWidth="2"
+        android:pathData="M42,38 L66,38 C66,46 57.5,51.5 55.5,54 C57.5,56.5 66,62 66,70 L42,70 C42,62 50.5,56.5 52.5,54 C50.5,51.5 42,46 42,38 Z" />
+    <!-- Sand inside -->
+    <path
+        android:fillColor="#FCD34D"
+        android:pathData="M46,41 L62,41 C61.5,45.5 56.5,49.5 54,51.5 C51.5,49.5 46.5,45.5 46,41 Z" />
+    <path
+        android:fillColor="#FBBF24"
+        android:pathData="M45,69 C45,64 51,61 54,59 C57,61 63,64 63,69 Z" />
+    <!-- Small compass stars -->
+    <path
+        android:fillColor="#5EEAD4"
+        android:pathData="M54,23 L55.4,26.6 L59,28 L55.4,29.4 L54,33 L52.6,29.4 L49,28 L52.6,26.6 Z" />
+    <path
+        android:fillColor="#FDE68A"
+        android:pathData="M78,34 L78.9,36.1 L81,37 L78.9,37.9 L78,40 L77.1,37.9 L75,37 L77.1,36.1 Z" />
+</vector>

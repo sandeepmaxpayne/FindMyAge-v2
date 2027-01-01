@@ -1,49 +1,27 @@
-Privacy Policy TABLE OF CONTENTS:
+# Privacy Policy — Find My Age
 
-INTRODUCTION
+**Effective Date:** January 1, 2027  
+**App Package:** `com.sandeepmaxpayne.sandeep.findmyage`  
+**Developer:** Sandeep Dutta (`sandeepduttacse45@gmail.com`)
 
-CONTENT
+## Overview
+Find My Age is designed to work **100% offline** and protect user privacy across all age groups.
 
-COLLECTION OF INFORMATION FROM CHILDREN
+## Information Collection and Use
+- **No personal data is collected, transmitted, or shared** with the developer or any third parties.
+- **No ads, analytics SDKs, or tracking technologies** are included in this app.
+- **No dangerous permissions requested** (no location, contacts, camera, microphone, or media access).
+- Optional details you enter — such as a profile label, date of birth, optional birth time, or optional birth place — are processed strictly on your device to calculate age, birth identity insights, and optional place-based horoscope context.
+- Saved profiles are stored locally on your device (`SharedPreferences`) and are excluded from cloud backup. You can delete any saved profile at any time inside the app.
 
-SECURITY
+## Children's Privacy
+The app contains no violence, inappropriate content, social chat, or ads, and collects no registration or personal information from children or adults.
 
-OTHER IMPORTANT INFORMATION
+## Changes to This Policy
+If future versions introduce any change to data handling, this privacy policy will be updated accordingly before release.
 
-PARENTAL RIGHTS
+## Contact Us
+If you have questions about this privacy policy, please contact:
 
-CONTACT US
-
-INTRODUCTION
-
-The privacy of children is important to us
-
-CONTENTS
-The contents of the app is appropriate to all age groups. The app do not include or depict any kind of violence, age discrimination, sexuality, religion, etc. This app do not contains any kind of ads .
-
-COLLECTION OF INFORMATION
-We do not collect information through this app.
-
-Cookies and other tracking technologies (such as pixels, beacons, and Adobe Flash technology, including cookies) are comprised of small bits of data that often include a de-identified or anonymous unique identifier. Websites, apps and other services send this data to a child’s browser when he or she first requests a web page and then stores the data on the child’s computer so the website can access the information when the child makes subsequent requests for pages from that service. These technologies may also be used to collect and store information about a child’s usage of the App Services, content viewed, search queries run and contextual advertisements served. We only use these types of information to support the internal operations of the App Services.
-
-Third parties that support the app Services by serving contextual advertisements or providing services, such as maintaining and analyzing the functioning of the App Services, assisting in network communications, stability of the App Services, hosting, content delivery, and authentication may also use these technologies to collect similar information; their collection and use of such information only is to support the internal operations of the App Services.
-
-This app (including all APIs, SDKs, andads) complies with all applicable laws and regulations relating to children, such as the US Children's Online Privacy Protection Act COPPA, and the EU General Data Protection Regulation GDPR
-
-SECURITY
-The app uses commercially reasonable administrative, technical, personnel and physical measures to safeguard information in its possession against loss, theft and unauthorized use, disclosure or modification. Please be aware that, despite our best efforts, no security measures are perfect or impenetrable.
-
-OTHER IMPORTANT INFORMATION
-Updates to Privacy Policy. From time to time, we may change this privacy policy to accommodate new technologies, industry practices, regulatory requirements or for other purposes. We will provide notice to you if these changes are material and, where required by applicable law, we will obtain your consent. Notice may be by email to you at the last email address you provided us, by posting notice of such changes on our sites and applications, or by other means, consistent with applicable law.
-
-Location of Data. This particular App Services are hosted in and managed from the INDIA.
-
-PARENTAL RIGHTS
-In this app event we do not collect any registration information from children, If by any mean this collects data then the parents with the ability to access the information collected from their children shall be notified immedaitely and on a strict order.
-
-CONTACT US
-If you have additional questions regarding this privacy policy, please contact us at:
-
-Email: dutta15developer@gmail.com
-
-INDIA
+- **Email:** `sandeepduttacse45@gmail.com`
+- **Location:** India

@@ -1,14 +1,11 @@
 package com.sandeepmaxpayne.sandeep.findmyage.ui
 
-import android.app.Application
-import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.sandeepmaxpayne.sandeep.findmyage.data.ProfileRepository
 import com.sandeepmaxpayne.sandeep.findmyage.domain.AgeBreakdown
 import com.sandeepmaxpayne.sandeep.findmyage.domain.AgeCalculatorEngine
 import com.sandeepmaxpayne.sandeep.findmyage.domain.BirthIdentityEngine
 import com.sandeepmaxpayne.sandeep.findmyage.domain.BirthIdentityReport
-import com.sandeepmaxpayne.sandeep.findmyage.domain.BirthProfile
 import com.sandeepmaxpayne.sandeep.findmyage.domain.ComparisonResult
 import com.sandeepmaxpayne.sandeep.findmyage.domain.LifeStats
 import com.sandeepmaxpayne.sandeep.findmyage.domain.MilestoneItem
@@ -25,7 +22,6 @@ import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
-import java.util.UUID
 
 data class FindMyAgeUiState(
     val profileName: String = "My Profile",
@@ -44,36 +40,13 @@ data class FindMyAgeUiState(
     val comparison: ComparisonResult = AgeCalculatorEngine.compareDates(
         "My Profile", LocalDate.of(1996, 8, 15),
         "Friend / Partner", LocalDate.of(1998, 3, 21)
-    ),
-    val savedProfiles: List<BirthProfile> = emptyList(),
-    val statusBanner: String? = null
+    )
 )
 
-class FindMyAgeViewModel(application: Application) : AndroidViewModel(application) {
-
-    private val repository = ProfileRepository(application.applicationContext)
+class FindMyAgeViewModel : ViewModel() {
 
     private val _uiState = MutableStateFlow(
-        run {
-            val saved = repository.loadProfiles()
-            val initial = saved.firstOrNull()
-            val baseDate = initial?.birthDate ?: LocalDate.of(1996, 8, 15)
-            val baseTime = initial?.birthTime
-            val baseName = initial?.name ?: "My Profile"
-            val basePlace = initial?.birthPlace ?: ""
-            val basePlaceId = initial?.selectedPlaceId
-            recompute(
-                FindMyAgeUiState(
-                    profileName = baseName,
-                    birthDate = baseDate,
-                    birthTime = baseTime,
-                    birthPlace = basePlace,
-                    selectedPlaceId = basePlaceId,
-                    savedProfiles = saved
-                ),
-                LocalDateTime.now()
-            )
-        }
+        recompute(FindMyAgeUiState(), LocalDateTime.now())
     )
     val uiState: StateFlow<FindMyAgeUiState> = _uiState.asStateFlow()
 
@@ -96,13 +69,13 @@ class FindMyAgeViewModel(application: Application) : AndroidViewModel(applicatio
 
     fun updateBirthDate(date: LocalDate) {
         _uiState.update { current ->
-            recompute(current.copy(birthDate = date, statusBanner = null), LocalDateTime.now())
+            recompute(current.copy(birthDate = date), LocalDateTime.now())
         }
     }
 
     fun updateBirthTime(time: LocalTime?) {
         _uiState.update { current ->
-            recompute(current.copy(birthTime = time, statusBanner = null), LocalDateTime.now())
+            recompute(current.copy(birthTime = time), LocalDateTime.now())
         }
     }
 
@@ -117,8 +90,7 @@ class FindMyAgeViewModel(application: Application) : AndroidViewModel(applicatio
             recompute(
                 current.copy(
                     birthPlace = matchedOption?.let { "${it.city}, ${it.country}" } ?: place,
-                    selectedPlaceId = matchedOption?.id,
-                    statusBanner = null
+                    selectedPlaceId = matchedOption?.id
                 ),
                 LocalDateTime.now()
             )
@@ -135,56 +107,6 @@ class FindMyAgeViewModel(application: Application) : AndroidViewModel(applicatio
         _uiState.update { current ->
             recompute(current.copy(compareName = name, compareDate = date), LocalDateTime.now())
         }
-    }
-
-    fun saveCurrentProfile() {
-        val state = _uiState.value
-        val displayName = state.profileName.trim().ifEmpty { "Saved Profile" }
-        val profile = BirthProfile(
-            id = UUID.randomUUID().toString(),
-            name = displayName,
-            birthDate = state.birthDate,
-            birthTime = state.birthTime,
-            birthPlace = state.birthPlace.trim(),
-            selectedPlaceId = state.selectedPlaceId
-        )
-        val updated = repository.upsertProfile(profile)
-        _uiState.update {
-            it.copy(
-                savedProfiles = updated,
-                statusBanner = "Saved \"$displayName\" locally on this device."
-            )
-        }
-    }
-
-    fun loadProfile(profile: BirthProfile) {
-        _uiState.update { current ->
-            recompute(
-                current.copy(
-                    profileName = profile.name,
-                    birthDate = profile.birthDate,
-                    birthTime = profile.birthTime,
-                    birthPlace = profile.birthPlace,
-                    selectedPlaceId = profile.selectedPlaceId,
-                    statusBanner = "Loaded \"${profile.name}\"."
-                ),
-                LocalDateTime.now()
-            )
-        }
-    }
-
-    fun deleteProfile(profileId: String) {
-        val updated = repository.deleteProfile(profileId)
-        _uiState.update {
-            it.copy(
-                savedProfiles = updated,
-                statusBanner = "Profile removed from this device."
-            )
-        }
-    }
-
-    fun dismissBanner() {
-        _uiState.update { it.copy(statusBanner = null) }
     }
 
     fun buildShareSummary(): String {

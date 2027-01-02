@@ -24,10 +24,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.BookmarkAdd
 import androidx.compose.material.icons.rounded.CalendarMonth
 import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Explore
 import androidx.compose.material.icons.rounded.LocationOn
 import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.Share
@@ -80,9 +78,7 @@ fun AgeScreen(
     onNameChanged: (String) -> Unit,
     onPlaceSelected: (String, PlaceOption?) -> Unit,
     onClearPlace: () -> Unit,
-    onSaveProfile: () -> Unit,
-    onShare: () -> Unit,
-    onOpenIdentity: () -> Unit
+    onShare: () -> Unit
 ) {
     val context = LocalContext.current
     val numberFormat = remember { NumberFormat.getIntegerInstance() }
@@ -176,26 +172,15 @@ fun AgeScreen(
                             )
                         }
 
-                        Row(
+                        OutlinedButton(
+                            onClick = onShare,
                             modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            shape = RoundedCornerShape(14.dp),
+                            colors = androidx.compose.material3.ButtonDefaults.outlinedButtonColors(contentColor = Color.White)
                         ) {
-                            Button(
-                                onClick = onOpenIdentity,
-                                modifier = Modifier.weight(1f),
-                                shape = RoundedCornerShape(14.dp)
-                            ) {
-                                Icon(Icons.Rounded.Explore, contentDescription = null, modifier = Modifier.size(18.dp))
-                                Spacer(Modifier.width(6.dp))
-                                Text("Explore Identity")
-                            }
-                            OutlinedButton(
-                                onClick = onShare,
-                                shape = RoundedCornerShape(14.dp),
-                                colors = androidx.compose.material3.ButtonDefaults.outlinedButtonColors(contentColor = Color.White)
-                            ) {
-                                Icon(Icons.Rounded.Share, contentDescription = "Share summary", modifier = Modifier.size(18.dp))
-                            }
+                            Icon(Icons.Rounded.Share, contentDescription = "Share summary", modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text("Share Summary")
                         }
                     }
                 }
@@ -317,24 +302,10 @@ fun AgeScreen(
                     }
                 }
 
-                Spacer(Modifier.height(10.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    TextButton(
-                        onClick = onSaveProfile,
-                        shape = RoundedCornerShape(12.dp)
-                    ) {
-                        Icon(Icons.Rounded.BookmarkAdd, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(Modifier.width(6.dp))
-                        Text("Save Profile Offline")
-                    }
-                    if (state.birthTime != null) {
-                        TextButton(onClick = { onTimeSelected(null) }) {
-                            Text("Clear Time")
-                        }
+                if (state.birthTime != null) {
+                    Spacer(Modifier.height(6.dp))
+                    TextButton(onClick = { onTimeSelected(null) }) {
+                        Text("Clear Time")
                     }
                 }
             }
